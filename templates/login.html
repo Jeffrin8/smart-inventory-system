@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - Smart Inventory{% endblock %}
+{% block body_class %}login-page{% endblock %}
+
+{% block content %}
+<div class="row w-100 justify-content-center m-0">
+    <div class="col-md-5 col-lg-4">
+        <div class="card glass-card p-4">
+            <div class="text-center mb-4">
+                <i class="fa-solid fa-boxes-stacked fa-3x text-primary mb-3"></i>
+                <h3 class="fw-bold">SmartInv</h3>
+                <p class="text-muted">Inventory Monitoring System</p>
+            </div>
+            
+            <form method="POST" action="{{ url_for('login') }}">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Username</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
+                        <input type="text" class="form-control" name="username" required placeholder="Enter username (e.g., admin or staff)">
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                        <input type="password" class="form-control" name="password" required placeholder="Enter password (e.g., admin123 or staff123)">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary-custom w-100 py-2">
+                    <i class="fa-solid fa-sign-in-alt me-2"></i> Login
+                </button>
+            </form>
+            
+            <div class="text-center mt-4">
+                <small class="text-muted">Hint: Login as Admin (admin/admin123) or Staff (staff/staff123)</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
